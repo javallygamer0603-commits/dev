@@ -25,7 +25,8 @@
         background: var(--bg);
         display: grid;
         place-items: center;
-        overflow: hidden;
+        overflow-y: auto;
+        padding: 16px 0 24px;
       }
 
       .shell {
@@ -283,7 +284,7 @@
             slide.style.position = "relative";
             const video = document.createElement("video");
             video.src = item.src;
-            video.muted = true;
+            video.muted = false;
             video.playsInline = true;
             video.controls = false;
             video.preload = "metadata";
