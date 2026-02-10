@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Músicas</title>
+    <style>
+      :root {
+        --bg: #ffcbd9;
+        --text: #000;
+        --border: #000;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        display: grid;
+        place-items: center;
+        padding: 24px 16px 40px;
+      }
+
+      .wrap {
+        width: min(94vw, 560px);
+        display: grid;
+        gap: 16px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .back-top {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text);
+        text-decoration: none;
+        border: 2px solid var(--border);
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        background: rgba(255, 255, 255, 0.4);
+      }
+
+      .back-top svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+      }
+
+      h1 {
+        font-size: 1.2rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.85;
+        text-align: center;
+      }
+
+      .track {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 8px 0;
+        display: grid;
+        gap: 8px;
+      }
+
+      .cover {
+        width: 110px;
+        height: 110px;
+        border-radius: 18px;
+        object-fit: cover;
+        background: rgba(0, 0, 0, 0.25);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      }
+
+      .track-name {
+        font-size: 0.9rem;
+        opacity: 0.9;
+      }
+
+      .track-row {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      .ctrl-btn {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(0, 0, 0, 0.5);
+        color: var(--text);
+        border-radius: 999px;
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+      }
+
+      .ctrl-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+      }
+
+      .play-btn {
+        width: 54px;
+        height: 54px;
+      }
+
+      .track-meta {
+        display: grid;
+        gap: 8px;
+      }
+
+      .time {
+        font-size: 0.75rem;
+        opacity: 0.7;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+      }
+
+      .time .divider {
+        height: 6px;
+        background: rgba(0, 0, 0, 0.45);
+        display: inline-block;
+        flex: 1;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .time .fill {
+        height: 100%;
+        width: 0%;
+        background: #000000;
+        position: relative;
+      }
+
+      .time .duration {
+        font-size: 0.7rem;
+        opacity: 0.6;
+      }
+
+      .spacer {
+        height: 8px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 14px;
+        width: 100%;
+        justify-content: center;
+        margin-top: 10px;
+      }
+
+      .action-btn {
+        max-width: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 16px;
+        border-radius: 999px;
+        text-decoration: none;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.4);
+        border: 2px solid var(--border);
+        font-size: 0.95rem;
+        letter-spacing: 0.02em;
+      }
+
+      .action-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <a class="back-top" href="index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14.5 5.5 8 12l6.5 6.5 1.4-1.4L10.8 12l5.1-5.1z" />
+          </svg>
+          Voltar
+        </a>
+        <h1>Músicas</h1>
+        <span></span>
+      </div>
+
+      <div id="trackList"></div>
+      <div class="spacer"></div>
+      <div class="actions">
+        <a class="action-btn" href="carrossel.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 7h3l1.2-2h3.6L16 7h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm5 3.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5zm0 1.8a1.95 1.95 0 1 1 0 3.9 1.95 1.95 0 0 1 0-3.9z" />
+          </svg>
+          Fotos
+        </a>
+        <a class="action-btn" href="mensagens.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s-6.7-4.35-9.2-7.68C.98 11.2.96 8.4 2.6 6.5c1.7-2 4.75-2.2 6.6-.4L12 8.82l2.8-2.72c1.86-1.8 4.9-1.6 6.6.4 1.64 1.9 1.62 4.7-.2 6.82C18.7 16.65 12 21 12 21z" />
+          </svg>
+          Cartinha
+        </a>
+      </div>
+    </div>
+
+    <script>
+      const tracks = [
+        {
+          title: "Cartel MCs - 5 Estrelas Part. II",
+          src:
+            "mp3/11 - Cartel MCs - 5 Estrelas Part. II (Prod. C. Boricceli) - Cartel MCs (youtube).mp3",
+          cover: "mp3/cartel_cinco_estrelas_2.jfif"
+        },
+        {
+          title: "Haikaiss - Sem Graça",
+          src: "mp3/Haikaiss - Sem Graça (Prod. Tuchê) - HAIKAISS OFICIAL (youtube).mp3",
+          cover: "mp3/haikaiss_sem_graca.jpg"
+        },
+        {
+          title: "Luan Santana - Te esperando",
+          src:
+            "mp3/Luan Santana - Te esperando (Clipe Oficial) - Part. Giovanna Lancellotti - Luan Santana (youtube).mp3",
+          cover: "mp3/luan_santana_te_esperando.jpg"
+        },
+        {
+          title: "MC Kevin - DOUTORA 3",
+          src: "mp3/MC Kevin - DOUTORA 3 (Lançamento Oficial) - 4M Original (youtube).mp3",
+          cover: "mp3/mc_kevin_doutora_3.jpg"
+        },
+        {
+          title: "RUBI - Andrade, Kawe",
+          src: "mp3/RUBI  Andrade, Kawe  Prod. Bxrgez - Aldeia Records (youtube) (4).mp3",
+          cover: "mp3/rubi_andrade_kawe.jpg"
+        },
+        {
+          title: "WIU - Maria do Olho Verde",
+          src: "mp3/WIU - Maria do Olho Verde - 30PRAUM (youtube).mp3",
+          cover: "mp3/wiu_maria_do_olho_verde.jpg"
+        }
+      ];
+
+      const list = document.getElementById("trackList");
+      const players = [];
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec)) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60)
+          .toString()
+          .padStart(2, "0");
+        return `${m}:${s}`;
+      }
+
+      tracks.forEach((track) => {
+        const card = document.createElement("div");
+        card.className = "track";
+
+        const row = document.createElement("div");
+        row.className = "track-row";
+
+        const cover = document.createElement("img");
+        cover.className = "cover";
+        cover.src = track.cover;
+        cover.alt = `Capa de ${track.title}`;
+
+        const meta = document.createElement("div");
+        meta.className = "track-meta";
+        const name = document.createElement("div");
+        name.className = "track-name";
+        name.textContent = track.title;
+
+        const controls = document.createElement("div");
+        controls.className = "controls";
+
+        const backBtn = document.createElement("button");
+        backBtn.className = "ctrl-btn";
+        backBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6 6 10l5 4V6zm7 0-5 4 5 4V6z"/></svg>';
+
+        const playBtn = document.createElement("button");
+        playBtn.className = "ctrl-btn play-btn";
+        playBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-play" d="M8 6v12l10-6z"/><path class="icon-pause" d="M7 6h4v12H7zm6 0h4v12h-4z" style="display:none"/></svg>';
+
+        const fwdBtn = document.createElement("button");
+        fwdBtn.className = "ctrl-btn";
+        fwdBtn.innerHTML =
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6v8l5-4-5-4zM6 6v12l5-4V6z"/></svg>';
+
+        const time = document.createElement("div");
+        time.className = "time";
+        const current = document.createElement("span");
+        current.className = "current";
+        current.textContent = "0:00";
+        const divider = document.createElement("span");
+        divider.className = "divider";
+        const fill = document.createElement("span");
+        fill.className = "fill";
+        divider.appendChild(fill);
+        const duration = document.createElement("span");
+        duration.className = "duration";
+        duration.textContent = "0:00";
+        time.append(current, divider, duration);
+
+        const audio = document.createElement("audio");
+        audio.src = track.src;
+        audio.preload = "metadata";
+
+        controls.append(backBtn, playBtn, fwdBtn);
+        meta.append(name, controls, time);
+        row.append(cover, meta);
+        card.append(row, audio);
+        list.append(card);
+
+        players.push({ audio, playBtn, time, current, duration, fill });
+
+        backBtn.addEventListener("click", () => {
+          audio.currentTime = Math.max(0, audio.currentTime - 10);
+        });
+        fwdBtn.addEventListener("click", () => {
+          audio.currentTime = Math.min(audio.duration || Infinity, audio.currentTime + 10);
+        });
+        playBtn.addEventListener("click", () => {
+          if (audio.paused) {
+            players.forEach((p) => {
+              if (p.audio !== audio) p.audio.pause();
+            });
+            audio.play().catch(() => {});
+          } else {
+            audio.pause();
+          }
+        });
+        audio.addEventListener("timeupdate", () => {
+          current.textContent = formatTime(audio.currentTime);
+          if (audio.duration) {
+            const pct = Math.min(100, (audio.currentTime / audio.duration) * 100);
+            fill.style.width = `${pct}%`;
+          }
+        });
+        audio.addEventListener("loadedmetadata", () => {
+          duration.textContent = formatTime(audio.duration);
+          fill.style.width = "0%";
+        });
+        audio.addEventListener("play", () => {
+          const iconPlay = playBtn.querySelector(".icon-play");
+          const iconPause = playBtn.querySelector(".icon-pause");
+          if (iconPlay && iconPause) {
+            iconPlay.style.display = "none";
+            iconPause.style.display = "block";
+          }
+        });
+        audio.addEventListener("pause", () => {
+          const iconPlay = playBtn.querySelector(".icon-play");
+          const iconPause = playBtn.querySelector(".icon-pause");
+          if (iconPlay && iconPause) {
+            iconPlay.style.display = "block";
+            iconPause.style.display = "none";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nossas Fotos</title>
+    <style>
+      :root {
+        --bg: #ffcbd9;
+        --card: rgba(255, 255, 255, 0.08);
+        --text: #000;
+        --border: #000;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+
+      .shell {
+        width: min(92vw, 420px);
+        display: grid;
+        gap: 16px;
+        justify-items: center;
+      }
+
+      .title {
+        font-size: 1.1rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        opacity: 0.8;
+        color: var(--text);
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 2px solid var(--border);
+        background: rgba(255, 255, 255, 0.35);
+      }
+
+      .carousel {
+        position: relative;
+        width: 100%;
+        height: min(82vh, 720px);
+        aspect-ratio: 9 / 16;
+        border-radius: 24px;
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+      }
+
+      .slides {
+        display: flex;
+        height: 100%;
+        transition: transform 0.5s ease;
+      }
+
+      .slide {
+        min-width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        padding: 0;
+      }
+
+      .slide img,
+      .slide video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+      }
+
+      .play-btn {
+        position: absolute;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        border: none;
+        background: rgba(0, 0, 0, 0.65);
+        color: var(--text);
+        width: 54px;
+        height: 38px;
+        border-radius: 999px;
+        cursor: pointer;
+        letter-spacing: 0.03em;
+        display: grid;
+        place-items: center;
+      }
+
+      .play-btn[hidden] {
+        display: none;
+      }
+
+      .play-btn .icon {
+        display: block;
+      }
+
+      .play-btn .icon.play {
+        width: 0;
+        height: 0;
+        border-left: 14px solid var(--text);
+        border-top: 9px solid transparent;
+        border-bottom: 9px solid transparent;
+        margin-left: 4px;
+      }
+
+      .play-btn .icon.pause {
+        width: 14px;
+        height: 18px;
+        border-left: 4px solid var(--text);
+        border-right: 4px solid var(--text);
+      }
+
+      .play-btn .icon.pause {
+        display: none;
+      }
+
+      .play-btn.is-playing .icon.play {
+        display: none;
+      }
+
+      .play-btn.is-playing .icon.pause {
+        display: block;
+      }
+
+      .nav {
+        position: absolute;
+        inset: auto 16px 32px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        pointer-events: none;
+      }
+
+      .btn {
+        pointer-events: auto;
+        border: none;
+        background: rgba(0, 0, 0, 0.5);
+        color: var(--text);
+        font-size: 1.3rem;
+        width: 42px;
+        height: 42px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+
+      .btn:active {
+        transform: scale(0.92);
+      }
+
+
+      .actions {
+        display: flex;
+        gap: 14px;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .action-btn {
+        flex: 1;
+        max-width: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 16px;
+        border-radius: 999px;
+        text-decoration: none;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.4);
+        border: 2px solid var(--border);
+        font-size: 0.95rem;
+        letter-spacing: 0.02em;
+      }
+
+      .action-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="title">Nossas fotos</div>
+      <div class="carousel" id="carousel">
+        <div class="slides" id="slides"></div>
+        <div class="nav">
+          <button class="btn" id="prev" aria-label="Foto anterior">‹</button>
+          <button class="btn" id="next" aria-label="Próxima foto">›</button>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="action-btn" href="musicas.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M9 19a3 3 0 1 1-2.12-2.87c.36-.12.74-.18 1.12-.18.35 0 .69.05 1 .14V7l10-2v7.2a3 3 0 1 1-2-2.83V6.2L10 8v8.2c0 1.5-1.35 2.8-3 2.8z"
+            />
+          </svg>
+          Músicas
+        </a>
+        <a class="action-btn" href="mensagens.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 21s-6.7-4.35-9.2-7.68C.98 11.2.96 8.4 2.6 6.5c1.7-2 4.75-2.2 6.6-.4L12 8.82l2.8-2.72c1.86-1.8 4.9-1.6 6.6.4 1.64 1.9 1.62 4.7-.2 6.82C18.7 16.65 12 21 12 21z"
+            />
+          </svg>
+          Cartinha
+        </a>
+      </div>
+    </div>
+
+    <script>
+      const media = [
+        { type: "image", src: "fotos/20251227_154241.jpg.jpeg" },
+        { type: "image", src: "fotos/20251227_155628.jpg.jpeg" },
+        { type: "image", src: "fotos/IMG-20251220-WA0014.jpeg" },
+        { type: "image", src: "fotos/IMG-20251227-WA0272.jpg.jpeg" },
+        { type: "image", src: "fotos/IMG-20251227-WA0280.jpg.jpeg" },
+        { type: "image", src: "fotos/IMG-20251227-WA0281.jpg.jpeg" },
+        { type: "image", src: "fotos/IMG-20251227-WA0374.jpg.jpeg" },
+        { type: "image", src: "fotos/IMG-20251229-WA0264.jpg.jpeg" },
+        { type: "image", src: "fotos/IMG-20251229-WA0266.jpg.jpeg" },
+        { type: "image", src: "fotos/IMG-20260101-WA0006.jpg.jpeg" },
+        { type: "image", src: "fotos/IMG-20260104-WA0046.jpg.jpeg" },
+        { type: "image", src: "fotos/IMG-20260201-WA0090.jpg.jpeg" },
+        { type: "image", src: "fotos/IMG_20251228_214945_645.webp" },
+        { type: "image", src: "fotos/WhatsApp Image 2026-02-09 at 15.32.53.jpeg" },
+        { type: "video", src: "mp4/20251227_155525.mp4" },
+        { type: "video", src: "mp4/20260101_000014.mp4" },
+        { type: "video", src: "mp4/20260101_152424.mp4" },
+        { type: "video", src: "mp4/20260101_164647.mp4" },
+        { type: "video", src: "mp4/20260104_140454.mp4" },
+        { type: "video", src: "mp4/VID-20251226-WA0264 (1).mp4" },
+        { type: "video", src: "mp4/VID-20260101-WA0060 (1).mp4" }
+      ];
+
+      const slides = document.getElementById("slides");
+      const prev = document.getElementById("prev");
+      const next = document.getElementById("next");
+      const carousel = document.getElementById("carousel");
+      let index = 0;
+
+      function shuffle(list) {
+        for (let i = list.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [list[i], list[j]] = [list[j], list[i]];
+        }
+      }
+
+      shuffle(media);
+
+      function render() {
+        slides.innerHTML = "";
+
+        media.forEach((item, i) => {
+          const slide = document.createElement("div");
+          slide.className = "slide";
+          if (item.type === "image") {
+            const img = document.createElement("img");
+            img.src = item.src;
+            img.alt = `Foto ${i + 1}`;
+            slide.appendChild(img);
+          } else {
+            slide.style.position = "relative";
+            const video = document.createElement("video");
+            video.src = item.src;
+            video.muted = true;
+            video.playsInline = true;
+            video.controls = false;
+            video.preload = "metadata";
+            slide.appendChild(video);
+
+            const playBtn = document.createElement("button");
+            playBtn.className = "play-btn";
+            const iconPlay = document.createElement("span");
+            iconPlay.className = "icon play";
+            const iconPause = document.createElement("span");
+            iconPause.className = "icon pause";
+            playBtn.appendChild(iconPlay);
+            playBtn.appendChild(iconPause);
+            playBtn.addEventListener("click", () => {
+              if (video.paused) {
+                video.play().catch(() => {});
+              } else {
+                video.pause();
+              }
+            });
+            slide.appendChild(playBtn);
+
+            video.addEventListener("play", () => {
+              playBtn.classList.add("is-playing");
+            });
+            video.addEventListener("pause", () => {
+              playBtn.classList.remove("is-playing");
+            });
+          }
+          slides.appendChild(slide);
+
+        });
+
+        update();
+      }
+
+      function update() {
+        slides.style.transform = `translateX(-${index * 100}%)`;
+
+        const videos = slides.querySelectorAll("video");
+        videos.forEach((video, i) => {
+          if (i === index) {
+            video.currentTime = 0;
+            video.pause();
+          } else {
+            video.pause();
+          }
+        });
+      }
+
+      function goTo(i) {
+        index = (i + media.length) % media.length;
+        update();
+      }
+
+      function nextSlide() {
+        goTo(index + 1);
+      }
+
+      function prevSlide() {
+        goTo(index - 1);
+      }
+
+      prev.addEventListener("click", () => {
+        prevSlide();
+      });
+
+      next.addEventListener("click", () => {
+        nextSlide();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
